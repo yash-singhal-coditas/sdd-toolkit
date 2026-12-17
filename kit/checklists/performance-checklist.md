@@ -1,0 +1,12 @@
+# Performance checklist
+- [ ] NFR targets known (p95 latency, throughput, concurrency) and mapped to perf TESTs
+- [ ] Perf smoke (k6/autocannon) in CI/nightly with thresholds; results stored
+- [ ] DB: indexes match query patterns; no N+1; pagination everywhere; slow-query log checked; connection pool sized
+- [ ] Queries bounded (limits, timeouts); heavy work moved to async jobs
+- [ ] Caching strategy defined (HTTP cache headers, CDN, app cache) with invalidation rules
+- [ ] External calls have timeouts, retries with backoff, circuit breaking
+- [ ] Payloads small: compression, field selection, no over-fetching
+- [ ] Frontend: bundle size budget, code splitting, lazy loading, image optimisation, Core Web Vitals (LCP/INP/CLS) measured
+- [ ] No blocking I/O on hot paths; memory leaks/unbounded growth checked
+- [ ] Resource limits and autoscaling configured; load test at expected peak x headroom before release
+- [ ] Observability: latency/error/saturation metrics and alerts in place

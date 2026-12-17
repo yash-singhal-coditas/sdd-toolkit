@@ -1,0 +1,25 @@
+# Deploy-like commands blocked by deploy-guard.sh until gates.release.status == APPROVED.
+# One POSIX ERE per line (matched with grep -E, case-sensitive). Lines starting with # are ignored.
+# Extend per user in ~/.claude/sdd-kit/deploy-patterns.local.txt or per project in .sdd/deploy-patterns.txt.
+# `git push` to protected branches is handled in deploy-guard.sh (reads integrations.github.protected_branches).
+(^|[;&|[:space:](])(terraform|tofu|terragrunt)[[:space:]]+([^;&|]*[[:space:]])?(apply|destroy)([[:space:]]|$)
+(^|[;&|[:space:](])pulumi[[:space:]]+([^;&|]*[[:space:]])?(up|destroy)([[:space:]]|$)
+(^|[;&|[:space:](])kubectl[[:space:]]+([^;&|]*[[:space:]])?(apply|rollout|delete)([[:space:]]|$)
+(^|[;&|[:space:](])helm[[:space:]]+([^;&|]*[[:space:]])?(install|upgrade)([[:space:]]|$)
+(^|[;&|[:space:](])gh[[:space:]]+workflow[[:space:]]+run[^;&|]*deploy
+(^|[;&|[:space:](])gh[[:space:]]+release[[:space:]]+create([[:space:]]|$)
+(^|[;&|[:space:](])vercel[[:space:]]+[^;&|]*--prod
+(^|[;&|[:space:](])vercel[[:space:]]+([^;&|]*[[:space:]])?deploy([[:space:]]|$)
+(^|[;&|[:space:](])netlify[[:space:]]+deploy[^;&|]*--prod
+(^|[;&|[:space:](])(fly|flyctl)[[:space:]]+([^;&|]*[[:space:]])?deploy([[:space:]]|$)
+(^|[;&|[:space:](])railway[[:space:]]+up([[:space:]]|$)
+(^|[;&|[:space:](])(serverless|sls)[[:space:]]+([^;&|]*[[:space:]])?deploy([[:space:]]|$)
+(^|[;&|[:space:](])aws[[:space:]]+[^;&|]*[[:space:]]deploy([[:space:]]|$)
+(^|[;&|[:space:](])aws[[:space:]]+s3[[:space:]]+sync[^;&|]*prod
+(^|[;&|[:space:](])gcloud[[:space:]]+[^;&|]*[[:space:]]deploy([[:space:]]|$)
+(^|[;&|[:space:](])az[[:space:]]+[^;&|]*[[:space:]]deploy([[:space:]]|$)
+(^|[;&|[:space:](])firebase[[:space:]]+([^;&|]*[[:space:]])?deploy([[:space:]]|$)
+(^|[;&|[:space:](])docker[[:space:]]+([^;&|]*[[:space:]])?push([[:space:]]|$)
+(^|[;&|[:space:](])(npm|yarn|pnpm)[[:space:]]+publish([[:space:]]|$)
+(^|[;&|[:space:](])twine[[:space:]]+upload([[:space:]]|$)
+(^|[;&|[:space:](])cargo[[:space:]]+publish([[:space:]]|$)

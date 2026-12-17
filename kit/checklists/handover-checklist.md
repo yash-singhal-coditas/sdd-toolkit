@@ -1,0 +1,14 @@
+# Handover checklist
+- [ ] README: purpose, prerequisites, setup, run, test, build, deploy commands, env vars
+- [ ] Architecture summary: C4 diagrams, key ADRs, module boundaries, data flows
+- [ ] Operations runbook complete (alerts, troubleshooting, rollback, DR) and walked through with ops
+- [ ] Access: repos, cloud accounts, CI, secret store, monitoring, dashboards granted to owners; temporary access removed
+- [ ] Credentials/secrets rotated and ownership transferred; no secrets in repo
+- [ ] Environments documented (URLs, purpose, data); IaC state location known
+- [ ] Specs APPROVED and in repo; traceability.md generated; INDEX current
+- [ ] Known limitations, tech debt and risks listed (risks.md updated)
+- [ ] Backlog of next items (deferred Could/Won't stories, follow-ups from reviews)
+- [ ] Support model agreed: contacts, SLAs, escalation, warranty period
+- [ ] Training/knowledge-transfer sessions held; recordings/docs linked
+- [ ] Final metrics logged (`metrics.py`); lessons learned captured
+- [ ] Sign-off from the user recorded

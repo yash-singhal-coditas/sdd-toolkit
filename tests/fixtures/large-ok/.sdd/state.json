@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "project": {
+    "name": "big-app",
+    "kind": "greenfield",
+    "size": "large",
+    "modules": [
+      {
+        "slug": "auth",
+        "code": "AUTH"
+      }
+    ],
+    "root_specs": "specs"
+  },
+  "phase": "init",
+  "gates": {
+    "specs": {
+      "status": "PENDING",
+      "approved_by": null,
+      "approved_at": null,
+      "version": null
+    },
+    "release": {
+      "status": "PENDING",
+      "approved_by": null,
+      "approved_at": null,
+      "version": null
+    }
+  },
+  "stack": {
+    "decided": false,
+    "adr": null,
+    "summary": ""
+  },
+  "integrations": {
+    "jira": {
+      "enabled": false,
+      "project_key": null,
+      "cloud_id": null
+    },
+    "confluence": {
+      "enabled": false,
+      "space_key": null,
+      "parent_page_id": null
+    },
+    "github": {
+      "enabled": false,
+      "repo": null,
+      "default_branch": "main",
+      "protected_branches": [
+        "main"
+      ]
+    },
+    "postman": {
+      "enabled": false,
+      "workspace_id": null
+    }
+  },
+  "build": {
+    "current_wave": 0,
+    "base_branch": "main",
+    "test_command": null,
+    "lint_command": null,
+    "typecheck_command": null,
+    "e2e_command": null,
+    "setup_command": null
+  },
+  "write_allowlist_pre_approval": [
+    "specs/",
+    ".sdd/",
+    "docs/",
+    "README.md",
+    ".gitignore",
+    "CLAUDE.md"
+  ],
+  "deploy": {
+    "environments": [],
+    "last": null
+  }
+}

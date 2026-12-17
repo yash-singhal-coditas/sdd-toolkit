@@ -1,0 +1,13 @@
+# Accessibility checklist (WCAG 2.2 AA essentials)
+- [ ] Perceivable: text alternatives for non-text content; captions/transcripts for media
+- [ ] Contrast: text 4.5:1 (large 3:1); UI components and focus indicators 3:1; not colour-only information
+- [ ] Reflow at 320 px width and 400% zoom without horizontal scroll; text resizable to 200%
+- [ ] Keyboard: all functions operable by keyboard; no keyboard traps; logical tab order; skip link
+- [ ] Focus visible and not obscured by sticky headers/modals (2.4.11); focus managed on route/dialog changes
+- [ ] Target size at least 24x24 CSS px (2.5.8); dragging has a single-pointer alternative (2.5.7)
+- [ ] Semantics: landmarks, one h1, heading order, lists, buttons vs links; native elements before ARIA
+- [ ] Forms: visible labels, instructions, required marked, errors identified in text and associated (aria-describedby), no redundant re-entry (3.3.7), accessible authentication (3.3.8)
+- [ ] Status messages announced (role=status/alert); dynamic content updates not stealing focus
+- [ ] Language set (`lang`); page titles unique and meaningful; consistent navigation/help (3.2.6)
+- [ ] Motion: respects prefers-reduced-motion; no flashing >3/s; time limits adjustable
+- [ ] Tests: axe in e2e (zero serious/critical), manual keyboard pass, screen reader spot-check (NVDA/VoiceOver)
